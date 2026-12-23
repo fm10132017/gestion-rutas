@@ -1,0 +1,46 @@
+/sw.js
+  Cache-Control: no-cache
+/mapa.json
+  Cache-Control: no-cache
+/red_mtc.json
+  Cache-Control: no-cache
+/noticias.json
+  Cache-Control: no-cache
+/data.json
+  Cache-Control: no-cache
+/data_marino.json
+  Cache-Control: no-cache
+/data_aviacion.json
+  Cache-Control: no-cache
+/data_asfaltos.json
+  Cache-Control: no-cache
+/data_quimicos.json
+  Cache-Control: no-cache
+/ultimas.json
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/
+  Cache-Control: no-cache
+/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noai, noimageai
+/img_listas/*
+  Cache-Control: public, max-age=31536000, immutable
+/pdf/*
+  Cache-Control: public, max-age=31536000, immutable
+/img_marino/*
+  Cache-Control: public, max-age=31536000, immutable
+/pdf_marino/*
+  Cache-Control: public, max-age=31536000, immutable
+/img_aviacion/*
+  Cache-Control: public, max-age=31536000, immutable
+/pdf_aviacion/*
+  Cache-Control: public, max-age=31536000, immutable
+/img_asfaltos/*
+  Cache-Control: public, max-age=31536000, immutable
+/pdf_asfaltos/*
+  Cache-Control: public, max-age=31536000, immutable
+/img_quimicos/*
+  Cache-Control: public, max-age=31536000, immutable
+/pdf_quimicos/*
+  Cache-Control: public, max-age=31536000, immutable

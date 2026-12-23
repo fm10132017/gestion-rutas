@@ -2,8 +2,9 @@
 
 App de registro y análisis para decidir sobre rutas contratadas, futuras y por contingencias.
 
-- `public/` tiene la app: `index.html`, datos de la red vial MTC (`red.json`), ubigeos (`ubigeo.json`), íconos y `manifest.json`.
-- Se publica en Cloudflare Workers como sitio estático (`wrangler.jsonc`). Cada push a `main` despliega la app.
+- `public/` es la app: la pestaña **Análisis de Rutas** es la "Simulación de Costos" de la app Lista de Precios (precio de lista + flete terrestre, mapa de rutas MTC y reporte PDF), con portada, ícono y avisos.
+- `worker/` sirve los archivos y los avisos (notificaciones push) con un Durable Object.
+- Los datos (`data*.json`, `mapa.json`, `red_mtc.json`, `ultimas.json`) son una copia de la app Lista de Precios al 23-dic-2026.
 
 ## Despliegue
 

@@ -1,5 +1,12 @@
 {
+  // Gestión de Rutas en Cloudflare Workers: archivos de public/ + servidor de avisos (worker/index.js)
   "name": "gestion-rutas",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" }
+  "main": "worker/index.js",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  // Suscripciones a avisos (Durable Object con SQLite, plan gratuito)
+  "durable_objects": { "bindings": [{ "name": "AVISOS", "class_name": "Avisos" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Avisos"] }],
+  // Revisa cada 15 minutos si hay una lista nueva y envía los avisos
+  "triggers": { "crons": ["*/15 * * * *"] }
 }
