@@ -4,7 +4,7 @@ App de registro y análisis para decidir sobre rutas contratadas, futuras y por 
 
 - `public/` es la app: la pestaña **Análisis de Rutas** es la "Simulación de Costos" de la app Lista de Precios (precio de lista + flete terrestre, mapa de rutas MTC y reporte PDF), con portada, ícono y avisos.
 - `worker/` sirve los archivos y los avisos (notificaciones push) con un Durable Object.
-- Los datos (`data*.json`, `mapa.json`, `red_mtc.json`, `ultimas.json`) son una copia de la app Lista de Precios al 23-dic-2026.
+- Los datos (`data*.json`, `mapa.json`, `red_mtc.json`, `ultimas.json`) se copian cada hora desde la app Lista de Precios (`.github/workflows/sincronizar-datos.yml`).
 
 ## Despliegue
 

@@ -1,0 +1,37 @@
+# Copia cada hora los datos de la app Lista de Precios (listas, mapa y red vial MTC)
+# para que el Análisis de Rutas use siempre la lista vigente. Sin claves: lee la web pública.
+name: Sincronizar datos de Lista de Precios
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: sincronizar
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar y validar
+        run: |
+          BASE=https://lista-precios-petroperu-app.fm10132017.workers.dev
+          mkdir -p /tmp/n
+          for f in data.json data_aviacion.json data_asfaltos.json mapa.json red_mtc.json ultimas.json; do
+            if curl -fsSL --retry 3 -o /tmp/n/$f "$BASE/$f" && python3 -c "import json,sys;json.load(open(sys.argv[1]))" /tmp/n/$f; then
+              cmp -s /tmp/n/$f public/$f || { cp /tmp/n/$f public/$f; echo "actualizado $f"; }
+            else
+              echo "::warning::no se pudo leer $f, se deja el anterior"
+            fi
+          done
+      - name: Publicar si hubo cambios
+        run: |
+          if [ -n "$(git status --porcelain public)" ]; then
+            sed -i "s/^const V = '[0-9]*'/const V = '$(date -u +%Y%m%d%H%M%S)'/" public/sw.js
+            git config user.name "github-actions[bot]"
+            git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+            git add public && git commit -m "Datos sincronizados desde Lista de Precios" && git push
+          else
+            echo "Sin cambios"
+          fi
