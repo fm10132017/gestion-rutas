@@ -1,5 +1,6 @@
-# Copia cada hora los datos de la app Lista de Precios (listas, mapa y red vial MTC)
+# Copia cada hora los datos de la app Lista de Precios (listas de precios)
 # para que el Análisis de Rutas use siempre la lista vigente. Sin claves: lee la web pública.
+# mapa.json y red_mtc.json NO se copian: Gestión de Rutas tiene sus propias ubicaciones de plantas.
 name: Sincronizar datos de Lista de Precios
 on:
   schedule:
@@ -18,7 +19,7 @@ jobs:
         run: |
           BASE=https://lista-precios-petroperu-app.fm10132017.workers.dev
           mkdir -p /tmp/n
-          for f in data.json data_aviacion.json data_asfaltos.json mapa.json red_mtc.json ultimas.json; do
+          for f in data.json data_aviacion.json data_asfaltos.json ultimas.json; do
             if curl -fsSL --retry 3 -o /tmp/n/$f "$BASE/$f" && python3 -c "import json,sys;json.load(open(sys.argv[1]))" /tmp/n/$f; then
               cmp -s /tmp/n/$f public/$f || { cp /tmp/n/$f public/$f; echo "actualizado $f"; }
             else
