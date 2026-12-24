@@ -1,5 +1,5 @@
 // Service worker: la app abre rápido y funciona sin conexión con la última lista descargada.
-const V = '20261224154607', SHELL = 'gr-shell-' + V, MEDIA = 'gr-media';
+const V = '20261224154739', SHELL = 'gr-shell-' + V, MEDIA = 'gr-media';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL).then(c => c.addAll(['./', 'index.html', 'data.json', 'manifest.webmanifest', 'icons/icon-192.png'])).then(() => self.skipWaiting()));
 });

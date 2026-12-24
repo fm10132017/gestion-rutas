@@ -1,4 +1,4 @@
-// Ejecutar antes de cada publicación: node scripts/version-sw.mjs
+// Lo ejecuta wrangler en cada despliegue ("build" en wrangler.jsonc).
 // Renueva la versión V de public/sw.js. Si V no cambia, el navegador no detecta
 // la versión nueva y no sale el aviso "VERSIÓN NUEVA DE LA APP".
 import { readFileSync, writeFileSync } from 'node:fs';

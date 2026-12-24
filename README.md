@@ -10,4 +10,4 @@ App de registro y análisis para decidir sobre rutas contratadas, futuras y por 
 
 Cloudflare Workers (worker `gestion-rutas`) está conectado a este repositorio: cada push a `main` publica la app en https://gestion-rutas.fm10132017.workers.dev
 
-Antes de publicar cambios de la app hay que ejecutar `node scripts/version-sw.mjs` e incluir `public/sw.js` en el commit: sin una versión nueva ahí, a los usuarios no les sale el aviso **VERSIÓN NUEVA DE LA APP**.
+En cada despliegue, `scripts/version-sw.mjs` (paso `build` de `wrangler.jsonc`) renueva la versión de `public/sw.js`: así a los usuarios les sale el aviso **VERSIÓN NUEVA DE LA APP**.
