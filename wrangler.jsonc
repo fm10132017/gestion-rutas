@@ -3,6 +3,8 @@
   "name": "gestion-rutas",
   "compatibility_date": "2026-12-01",
   "main": "worker/index.js",
+  // Cambia la versión de sw.js en cada despliegue para que salga el aviso de actualización
+  "build": { "command": "node scripts/version-sw.mjs" },
   "assets": { "directory": "./public", "binding": "ASSETS" },
   // Suscripciones a avisos (Durable Object con SQLite, plan gratuito)
   "durable_objects": { "bindings": [{ "name": "AVISOS", "class_name": "Avisos" }] },
